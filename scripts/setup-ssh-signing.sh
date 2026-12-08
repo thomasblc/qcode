@@ -12,7 +12,8 @@
 
 set -eu
 
-EMAIL="${EMAIL:-you@example.com}"
+EMAIL="${EMAIL:-$(git config --get user.email || true)}"
+: "${EMAIL:?set EMAIL to the address you commit with}"
 KEY_FILE="${KEY_FILE:-$HOME/.ssh/id_ed25519.pub}"
 
 if [ ! -f "$KEY_FILE" ]; then
